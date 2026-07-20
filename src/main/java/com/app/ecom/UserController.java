@@ -4,6 +4,7 @@ package com.app.ecom;
 import java.util.List;
 
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -27,6 +28,13 @@ public class UserController {
     //     // Logic to retrieve all users from the database
     //     return userList; 
     // }
+
+
+    @GetMapping("/api/users/{id}")
+    public User getUser(@PathVariable Long id)
+    {
+        return userService.fetchUser(id);
+    }
 
     @PostMapping("/api/users")
     public String createUser(@RequestBody User user)
