@@ -1,6 +1,6 @@
 package com.app.ecom;
 
-import java.util.ArrayList;
+// import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.web.bind.annotation.GetMapping;
@@ -8,20 +8,35 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import lombok.RequiredArgsConstructor;
+
 @RestController
+@RequiredArgsConstructor
 public class UserController {
-    private List<User> userList = new ArrayList<>();
+
+    private final UserService userService;
+    // private List<User> userList = new ArrayList<>();
 
     @GetMapping("/api/users")
-    public List<User> getAllUsers() {
-        // Logic to retrieve all users from the database
-        return userList; 
+    public List<User> getAllUsers()
+    {
+        return userService.fetchAllUsers();
     }
 
+    // public List<User> getAllUsers() {
+    //     // Logic to retrieve all users from the database
+    //     return userList; 
+    // }
+
     @PostMapping("/api/users")
-    public List<User> createUser(@RequestBody User user)
+    public String createUser(@RequestBody User user)
     {
-        userList.add(user);
-        return userList;
+        userService.addUser(user);
+        return "User Added successfully";
     }
+    // public List<User> createUser(@RequestBody User user)
+    // {
+    //     userList.add(user);
+    //     return userList;
+    // }
 }
