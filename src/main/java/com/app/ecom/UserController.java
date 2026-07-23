@@ -3,6 +3,7 @@ package com.app.ecom;
 // import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -26,8 +27,8 @@ public class UserController {
     // It allows us to customize the response based on our requirements.
     public ResponseEntity<List<User>> getAllUsers()
     {
-        // return new ResponseEntity<>(userService.fetchAllUsers(),)
-        return ResponseEntity.ok(userService.fetchAllUsers());
+        return new ResponseEntity<>(userService.fetchAllUsers(), HttpStatus.OK); // if changed from OK to NOT_FOUND
+        // return ResponseEntity.ok(userService.fetchAllUsers());
     }
     // @GetMapping("/api/users")
     // public List<User> getAllUsers()
@@ -42,17 +43,26 @@ public class UserController {
 
 
     @GetMapping("/api/users/{id}")
-    public User getUser(@PathVariable Long id)
+    public ResponseEntity<User> getUser(@PathVariable Long id)
     {
-        return userService.fetchUser(id);
+        //return userService.fetchUser(id);
+        User user = userService.fetchUser(id);
+        if(user == null)
+        {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(user);
     }
 
     @PostMapping("/api/users")
-    public String createUser(@RequestBody User user)
+    public ResponseEntity<String> createUser(@RequestBody User user)
     {
         userService.addUser(user);
-        return "User Added successfully";
+        //return "User Added successfully";
+        return ResponseEntity.ok("User Added successfully");
+       // return new ResponseEntity<>("User Added successfully", HttpStatus.CREATED);
     }
+
     // public List<User> createUser(@RequestBody User user)
     // {
     //     userList.add(user);
