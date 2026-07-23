@@ -46,12 +46,19 @@ public class UserController {
     public ResponseEntity<User> getUser(@PathVariable Long id)
     {
         //return userService.fetchUser(id);
-        User user = userService.fetchUser(id);
-        if(user == null)
-        {
-            return ResponseEntity.notFound().build();
-        }
-        return ResponseEntity.ok(user);
+
+        // for null check
+        // User user = userService.fetchUser(id);
+        // if(user == null)
+        // {
+        //     return ResponseEntity.notFound().build();
+        // }
+        // return ResponseEntity.ok(user);
+
+        // for Optional
+        return userService.fetchUser(id)    
+                            .map(ResponseEntity::ok)
+                            .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @PostMapping("/api/users")
