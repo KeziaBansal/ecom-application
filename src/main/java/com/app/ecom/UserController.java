@@ -3,6 +3,7 @@ package com.app.ecom;
 // import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -18,11 +19,21 @@ public class UserController {
     private final UserService userService;
     // private List<User> userList = new ArrayList<>();
 
+
     @GetMapping("/api/users")
-    public List<User> getAllUsers()
+    // for controlling the response entity we can use ResponseEntity class 
+    // which is a generic class that represents the entire HTTP response, including the status code, headers, and body. 
+    // It allows us to customize the response based on our requirements.
+    public ResponseEntity<List<User>> getAllUsers()
     {
-        return userService.fetchAllUsers();
+        // return new ResponseEntity<>(userService.fetchAllUsers(),)
+        return ResponseEntity.ok(userService.fetchAllUsers());
     }
+    // @GetMapping("/api/users")
+    // public List<User> getAllUsers()
+    // {
+    //     return userService.fetchAllUsers();
+    // }
 
     // public List<User> getAllUsers() {
     //     // Logic to retrieve all users from the database
