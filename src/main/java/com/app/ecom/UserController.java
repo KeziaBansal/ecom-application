@@ -80,12 +80,12 @@ public class UserController {
     @PutMapping("/api/users/{id}")
     public ResponseEntity<String> updateUser(@PathVariable Long id, @RequestBody User updatedUser)
     {
-        return userService.fetchUser(id)
-                .map(existingUser -> {
-                    existingUser.setFirstName(updatedUser.getFirstName());
-                    existingUser.setLastName(updatedUser.getLastName());
-                    return ResponseEntity.ok("User updated successfully");
-                })
-                .orElseGet(() -> ResponseEntity.notFound().build());
+        boolean updated = userService.updateUser(id, updatedUser);
+        if(updated)
+        {
+            return ResponseEntity.ok("User added successfully");
+        }
+        return ResponseEntity.notFound().build();
+        
     }
 }
